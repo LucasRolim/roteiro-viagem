@@ -31,11 +31,9 @@ function setupNavigation(){
     link.replaceWith(button);
   }
 }
-let epoch=0,timer;
-function lock(){epoch++;clearTimeout(timer);el('iframe')?.remove();panel.hidden=true;main.hidden=false;input.value='';msg.textContent='';btn.disabled=false}
+let epoch=0;
+function lock(){epoch++;el('iframe')?.remove();panel.hidden=true;main.hidden=false;input.value='';msg.textContent='';btn.disabled=false}
 el('aside button').onclick=lock;
-window.addEventListener('pagehide',lock);
-document.addEventListener('visibilitychange',()=>{clearTimeout(timer);if(document.hidden)timer=setTimeout(lock,60000)});
 el('form').onsubmit=async e=>{
  e.preventDefault();const now=++epoch;btn.disabled=true;msg.textContent='';
  try{
